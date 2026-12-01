@@ -1,59 +1,64 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-
+import API from "../components/FormSchema/api";
 
 function Login() {
-  //const blah blah
+
     const navigate=useNavigate();
-    const[logindetails,setLogindetails]=useState( {
-        username:"",
+    const[logindata,setLogindata]=useState( {
+        email:"",
         password:""
     });
-    {/* 
-        Logindetails -> username,password
-        registered value in -> (... name & password)    
-        */}
     const location=useLocation();
-    const registeredcreds=location.state
+    const registerdata=location.state
 
-    const handlesubmit=(event)=> {
-        event.preventDefault();
-        console.log("Login Page")
-        console.log("login data",logindetails)
-        console.log("register data",registeredcreds)
+    const handlesubmit=async(e)=> {
+        e.preventDefault();
 
-        if(registeredcreds.name===logindetails.username && registeredcreds.password===logindetails.password ){
-            console.log("Successfully Logged in")
-            navigate("/Dashboard",{
-              state: logindetails
-            })
-        }else{
-          console.log("This email is not registered")
+    try{
+        const response=await API.post("/api/users/login",logindata)
+        if(response.data.success===true){
+          alert("Login successful")
+          navigate("/dashboard",{state:response.data.ldata})
         }
+    }
+    catch(error){
+      console.log(error.response.data)
+    }
+
+    
         
     }
     function handlechange(e) {
-    setLogindetails({
-        ...logindetails,
+    setLogindata({
+        ...logindata,
         [e.target.name]:e.target.value
     });
     }
+    function Print(){
+        console.log(logindata)
+    }
+  
     
-
   return (
 
-<form action="">
+  <>
+  
+<form onSubmit={handlesubmit}>
     <div className="flex justify-center items-center min-h-screen">
       <div className="border-2 border-purple-500 flex flex-col justify-center items-center gap-3">
          <label className="font-bold">Name</label>
-         <input type="text" required placeholder="username" name="username"  onChange={handlechange}></input>
+         <input type="email" required id="email" placeholder="username" name="email"  onChange={handlechange}></input>
          <label className="font-bold">Password</label>
          <input type="password" required placeholder="Enter your password" name="password"  onChange={handlechange}></input>
-         <button type="submit" className="font-bold" onClick={handlesubmit}>Submit</button>
+         {/* <button type="submit" onClick={()=>console.log(email,pass)}>Submit</button> */}
+         <button type="submit" >submit</button>
+
       </div>
     </div>
 </form>
+  </>
   );
 }
 export default Login;

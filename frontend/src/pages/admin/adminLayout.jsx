@@ -6,13 +6,12 @@ function Admin() {
             <p>welcome Admin!</p>
             <nav>
                 <Link to={"/admin/admindashboard"}>Dashboard</Link>
-                <Link to={"/admin/supplierdetails"}>Supplier Details</Link>
+                <Link to={"/admin/standardsupdates"}>Standards Updates</Link>
                 <br></br>
-                <Link to={"/admin/adminsettings"}>Settings</Link>
+                <Link to={"/admin/standardsdatabase"}>Standards Database</Link>
                 <br></br>
-                <Link to={"/admin/stockdetails"}>Stock Details</Link>
-                <br></br>
-                <Link to={"/admin/employeedetails"}>Employee Details</Link>
+                <Link to={"/admin/usermanagement"}>User Management</Link>
+    
             </nav>
         <Outlet/>
         </div>
