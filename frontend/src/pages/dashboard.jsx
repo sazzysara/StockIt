@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import API from "../components/FormSchema/api";
+
 
 
 function Dashboard() {
@@ -22,7 +22,7 @@ function Dashboard() {
        //<button onClick={displaydata}>Button</button>
     <>
     <div>{userdata.email}</div>
-    <div>Welcome User</div>
+    <div>Welcome User </div>
    {/*hashed password <div>{userdata.password}</div>*/}
     <button onClick={checkendpoint}>Button</button>
     </>

@@ -1,6 +1,6 @@
 function StandardsDatabase() {
     return ( 
-        <div>Admin Settings is here</div>
+        <div>Standards database</div>
      );
 }
 

@@ -1,6 +1,6 @@
 function StandardsUpdates() {
     return ( 
-        <div>Stock Details are shown here</div>
+        <div>BIS Standards can be updatted</div>
      );
 }
 

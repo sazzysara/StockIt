@@ -1,6 +1,6 @@
 function UserManagement() {
     return ( 
-        <div>Supplier details is shown here</div>
+        <div>user management dashboard</div>
      );
 }
 
