@@ -1,30 +1,25 @@
 const User=require("../models/user")
+const bcrypt=require("bcrypt")
 
 const registerUser = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
-        if(!name || !password || !email || !age){
-            return res.status(400).json({
-                success:false,
-                message:"all fields are required"
-            })
         
-        }
-        
-        const extinguser=await User.findOne({email})
-        if(extinguser){
+        const existuser=await User.findOne({email})
+        if(existuser){
             return res.status(409).json({
                 success :false,
-                message:"email already exist",
+                message:"email already exist,Login your account",
                 data: email
             })
         }
     
+        const hashed=await bcrypt.hash(password,8)
 
         const data = new User({
             name,
             email,
-            password,
+            password:hashed,
             age
         })
 
@@ -54,7 +49,8 @@ const loginUser =async(req,res)=>{
                 message:"User not found"
             })
         }
-        if(user.password !== password){
+        const crctpass= await bcrypt.compare(password,user.password)
+        if(!crctpass){
             return res.status(400).json({
                 success:false,
                 message: "Password not matched"
