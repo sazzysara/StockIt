@@ -22,7 +22,8 @@ function Dashboard() {
        //<button onClick={displaydata}>Button</button>
     <>
     <div>{userdata.email}</div>
-    <div>{userdata.password}</div>
+    <div>Welcome User</div>
+   {/*hashed password <div>{userdata.password}</div>*/}
     <button onClick={checkendpoint}>Button</button>
     </>
             

@@ -24,7 +24,7 @@ return(
     <input type="password" placeholder="Enter your password" {...register("password")}></input>
     <p>{errors.password?.message}</p>
     <input type="number" placeholder="Enter your age" {...register("age")}></input>
-    <p>{errors.age?.message}</p>
+    <p>{errors.business?.message}</p>
     <button type="submit">submit</button>
 </form>
 

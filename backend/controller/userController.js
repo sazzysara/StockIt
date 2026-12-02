@@ -3,7 +3,7 @@ const bcrypt=require("bcrypt")
 
 const registerUser = async(req, res) =>{
     try{
-        const { name, email, password, age} = req.body
+        const { name, email, password, business} = req.body
         
         const existuser=await User.findOne({email})
         if(existuser){
@@ -20,7 +20,7 @@ const registerUser = async(req, res) =>{
             name,
             email,
             password:hashed,
-            age
+            business
         })
 
         await data.save()
@@ -64,7 +64,7 @@ const loginUser =async(req,res)=>{
             email:user.email,
             id:user._id,
             password:user.password,
-            age:user.age
+            business:user.business
             }
         })
     }

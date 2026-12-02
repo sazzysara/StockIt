@@ -17,10 +17,9 @@ name:{
         type:String,
         required:true
     },
-    age:{
-        type:Number,
+    business:{
+        type:String,
         required:true,
-        min:[18,"Age should be greater than 18"]
     }
 })
 
