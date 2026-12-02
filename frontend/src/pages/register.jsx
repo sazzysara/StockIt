@@ -2,7 +2,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { registerschema } from "../components/FormSchema/registerschema";
-import Login from "./login";
 import API from "../components/FormSchema/api"
 function Register(){
     const navigate=useNavigate();
@@ -19,8 +18,7 @@ const onSubmitAction=async(data)=>{
         console.log("going to login page")
         navigate("/")
     }
-}
-    catch(error){
+}catch(error){
         console.log(error.response.data)
     }
 }

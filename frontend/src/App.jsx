@@ -19,7 +19,6 @@ function App() {
         <Route path="/dashboard" element={<Dashboard/>}/>
         <Route path="/admin" element={<Admin/>} >
             <Route path="adminDashboard" element={<AdminDashboard/>} />
-            <Route path="adminSettings" element={<AdminSettings/>} />
             <Route path="standardsdatabase" element={<StandardsDatabase/>} />
             <Route path="standardsupdates" element={<StandardsUpdates/>} />
             <Route path="usermanagement" element={<UserManagement/>} />
