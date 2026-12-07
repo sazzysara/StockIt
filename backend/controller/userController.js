@@ -83,8 +83,9 @@ const loginUser =async(req,res)=>{
         success: false,
         message: "Login failed"
     });
-}
 
+}
+}
 const getUsers=async(req,res)=>{
     try{
         const users=await User.find().select("-password")
@@ -99,7 +100,6 @@ const getUsers=async(req,res)=>{
             message:"Data fetching failed"
         })
     }
-}
 }
 
 module.exports = {registerUser, loginUser,getUsers}
